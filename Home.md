@@ -7,7 +7,12 @@
   * LaTeX 套件：請安裝包含 XeLaTeX 的套件，如 texlive、MikTeX 等。
   * 編輯器：由於我的樣版用 UTF-8 編碼，請使用支援 UTF-8 編碼的文字編輯器。
   * 中英文字型：臺灣大學規定要使用 Times New Roman 及楷書字體，請您自行準備。
-  * 本模版：請點選右上方的 Tags，從裡面下載最新的版本。
+  * 本模版：請點選 `Code` 裡的 `releases`，從裡面下載最新的版本，或直接 clone/fork 這個 repository。
+
+## 其它軟體及工具
+  * gnu make: 如果您的系統有 gnu make，您可以直接使用本模版提供的 Makefile. 
+  * pdftk: 如果您要為論文加密，您可以安裝此軟體。
+  * wget/curl/php/fetch: 如果您要為論文加上臺大浮水印，請您安裝上述其中一項軟體以下載浮水印。
 
 ## 檔案介紹
 
@@ -17,7 +22,7 @@
   * `ntuvars.tex`：設定您的個人資訊。
   * `thesis.tex`：論文的主檔案。
   * 其它的 tex 檔、png 檔：作為範例使用。
-  * `Makefile`：供 `make` 使用，如果您不知道 `make` 是什麼，您可以不管它。
+  * `Makefile`：供 `gnu make` 使用，如果您不知道 `make` 是什麼，您可以不管它。
 
 ## 確認
 
@@ -27,6 +32,22 @@
     \setCJKmainfont{標楷體}
 
 這兩行，請您將 `Tiems New Roman` 和 `標楷體` 換成您想使用的字型。您可以用 `fc-list` 這個指令來確認您想使用的字型是否有正確安裝在您的系統上。如果確認無誤，請可以試著編譯 `thesis.tex` 這個檔案。如果您是 UNIX 的使用者，您可以直接打 `make`； 若您使用 TeX 整合編輯器，請確定您使用 XeLaTeX 來編譯 `thesis.tex`。一切順利的話，應該可以產生 `thesis.pdf`。您可以看看您的論文大概會長什麼樣子。
+
+## 使用 Makefile
+
+如果您的系統有 gnu make，您可以直接使用 Makefile 來編譯論文。Makefile 提供的功能如下：
+
+  * `make`: 編譯論文，成功的話會產生 thesis.pdf
+  * `make clean`: 刪除編譯過程中產生的中繼檔，但不刪除編譯完成的 pdf 檔。
+  * `make clean-pdf`: 刪除編譯產生的 thesis.pdf 和 thesis-with-pass.pdf 檔。
+  * `make clean-all`: `make clean` 加上 `make clean-pdf`。
+  * `make WATERMARK=1`: 編譯論文並加上浮水印，成功的話會產生 thesis.pdf
+  * `make PASSWORD=test`: 為論文並加上密碼，成功的話會產生 thesis-with-pass.pdf
+  * `make WATERMARK=1 PASSWORD=test`: 編譯論文加上浮水印，並加上密碼，成功的話會產生 thesis.pdf (無密碼) 和 thesis-with-pass.pdf (有密碼)。
+
+請注意：
+  * `PASSWORD=test` 裡 test 請改成您的密碼，不要照範例打！
+  * 如果 target 已存在且 recipes 無更動的話，make 並不會重新操作一次相同的動作。例如您已經用 `make` 編譯出 thesis.pdf，這時如果再下一次 `make WATERMARK=1` 並不會再重新編譯出有浮水印的版本，因為 thesis.pdf 已存在且 tex 檔無更動。您可以在 make 加上 `-B` 參數：`make -B WATERMARK=1` 就可以讓 make 重新編譯。
 
 ## 撰寫您的論文
 
