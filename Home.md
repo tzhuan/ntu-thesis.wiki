@@ -12,7 +12,7 @@
 ## 其它軟體及工具
   * gnu make: 如果您的系統有 gnu make，您可以直接使用本模版提供的 Makefile. 
   * pdftk: 如果您要為論文加密，您可以安裝此軟體。
-  * wget/curl/php/fetch: 如果您要為論文加上臺大浮水印，請您安裝上述其中一項軟體以下載浮水印。
+  * wget/curl/php/fetch: 如果您要為論文加上臺大浮水印，請您安裝上述其中一項軟體以下載臺大提供的浮水印 pdf 檔。
 
 ## 檔案介紹
 
@@ -40,8 +40,8 @@
   * `make`: 編譯論文，成功的話會產生 thesis.pdf
   * `make clean`: 刪除編譯過程中產生的中繼檔，但不刪除編譯完成的 pdf 檔。
   * `make clean-pdf`: 刪除編譯產生的 thesis.pdf 和 thesis-with-pass.pdf 檔。
-  * `make clean-all`: `make clean` 加上 `make clean-pdf`。
-  * `make WATERMARK=1`: 編譯論文並加上浮水印，成功的話會產生 thesis.pdf
+  * `make clean-all`: 刪除編譯過程產生的中繼檔與編譯完成的 pdf 檔 (相當於 `make clean` 加上 `make clean-pdf`)。
+  * `make WATERMARK=1`: 編譯論文並加上浮水印，成功的話會產生有浮水印的 thesis.pdf
   * `make PASSWORD=test`: 為論文並加上密碼，成功的話會產生 thesis-with-pass.pdf
   * `make WATERMARK=1 PASSWORD=test`: 編譯論文加上浮水印，並加上密碼，成功的話會產生 thesis.pdf (無密碼) 和 thesis-with-pass.pdf (有密碼)。
 
