@@ -81,7 +81,7 @@
 
     pdftk <input.pdf> output <output.pdf> owner_pw <password> allow printing allow ScreenReaders
 
-(感謝 [snowfoxy](https://github.com/yttsao) 分享)
+(感謝 [yttsao](https://github.com/yttsao) 分享)
 
 --
 [Tz-Huan Huang](http://www.csie.ntu.edu.tw/~tzhuan)
