@@ -44,8 +44,10 @@
   * `make WATERMARK=1`: 編譯論文並加上浮水印，成功的話會產生有浮水印的 thesis.pdf
   * `make DOI=1`: 編譯論文並加上 DOI，成功的話會產生有 DOI 的 thesis.pdf
   * `make PASSWORD=test`: 為論文並加上密碼，成功的話會產生 thesis-with-pass.pdf
-  * `make WATERMARK=1 PASSWORD=test`: 編譯論文加上浮水印，並加上密碼，成功的話會產生 thesis.pdf (無密碼) 和 thesis-with-pass.pdf (有密碼)。
-  * `make WATERMARK=1 DOI=1 PASSWORD=test`: 編譯論文加上浮水印與 DOI，並加上密碼，成功的話會產生 thesis.pdf (無密碼) 和 thesis-with-pass.pdf (有密碼)。
+  * `WATERMARK`、`DOI`、`PASSWORD` 可組合使用，當使用 `PASSWORD` 搭配任一 `WATERMARK`、`DOI` 或兩者時，會產生 thesis.pdf (無密碼) 和 thesis-with-pass.pdf (有密碼) 兩個檔案，範例如下：
+    - `make WATERMARK=1 DOI=1`: 產生有浮水印和 DOI 的 thesis.pdf
+    - `make DOI=1 PASSWORD=test`: 產生有 DOI 的 thesis.pdf/thesis-with-pass.pdf
+    - `make WATERMARK=1 DOI=1 PASSWORD=test`: 產生有浮水印和 DOI 的 thesis.pdf/thesis-with-pass.pdf
 
 請注意：
   * `PASSWORD=test` 裡 test 請改成您的密碼，不要照範例打！
