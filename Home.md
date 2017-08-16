@@ -42,8 +42,10 @@
   * `make clean-pdf`: 刪除編譯產生的 thesis.pdf 和 thesis-with-pass.pdf 檔。
   * `make clean-all`: 刪除編譯過程產生的中繼檔與編譯完成的 pdf 檔 (相當於 `make clean` 加上 `make clean-pdf`)。
   * `make WATERMARK=1`: 編譯論文並加上浮水印，成功的話會產生有浮水印的 thesis.pdf
+  * `make DOI=1`: 編譯論文並加上 DOI，成功的話會產生有 DOI 的 thesis.pdf
   * `make PASSWORD=test`: 為論文並加上密碼，成功的話會產生 thesis-with-pass.pdf
   * `make WATERMARK=1 PASSWORD=test`: 編譯論文加上浮水印，並加上密碼，成功的話會產生 thesis.pdf (無密碼) 和 thesis-with-pass.pdf (有密碼)。
+  * `make WATERMARK=1 DOI=1 PASSWORD=test`: 編譯論文加上浮水印與 DOI，並加上密碼，成功的話會產生 thesis.pdf (無密碼) 和 thesis-with-pass.pdf (有密碼)。
 
 請注意：
   * `PASSWORD=test` 裡 test 請改成您的密碼，不要照範例打！
