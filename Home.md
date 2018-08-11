@@ -43,8 +43,9 @@
   * `make clean-all`: 刪除編譯過程產生的中繼檔與編譯完成的 pdf 檔 (相當於 `make clean` 加上 `make clean-pdf`)。
   * `make WATERMARK=1`: 編譯論文並加上浮水印，成功的話會產生有浮水印的 thesis.pdf
   * `make DOI=1`: 編譯論文並加上 DOI，成功的話會產生有 DOI 的 thesis.pdf
+  * `make CERTIFICATION=1`: 編譯論文時會直接插入您提供的 `certification.pdf` 作為口試委員會審定書
   * `make PASSWORD=test`: 為論文並加上密碼，成功的話會產生 thesis-with-pass.pdf (本功能需安裝 pdftk 才能使用)
-  * `WATERMARK`、`DOI`、`PASSWORD` 可組合使用，當使用 `PASSWORD` 搭配任一 `WATERMARK`、`DOI` 或兩者時，會產生 thesis.pdf (無密碼) 和 thesis-with-pass.pdf (有密碼) 兩個檔案，範例如下：
+  * `WATERMARK`、`DOI`、`PASSWORD`、`CERTIFICATION` 可組合使用，當使用 `PASSWORD` 搭配任一 `WATERMARK`、`DOI` 或兩者時，會產生 thesis.pdf (無密碼) 和 thesis-with-pass.pdf (有密碼) 兩個檔案，範例如下：
     - `make WATERMARK=1 DOI=1`: 產生有浮水印和 DOI 的 thesis.pdf
     - `make DOI=1 PASSWORD=test`: 產生有 DOI 的 thesis.pdf/thesis-with-pass.pdf
     - `make WATERMARK=1 DOI=1 PASSWORD=test`: 產生有浮水印和 DOI 的 thesis.pdf/thesis-with-pass.pdf
