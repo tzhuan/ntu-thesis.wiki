@@ -77,7 +77,14 @@
 除了 `book` 支援的參數之外，`ntuthesis` 還額外支援以下參數：
 
   * `phd`：如果您要撰寫博士論文，請使用本參數。如 `\documentclass[phd]{ntuthesis}`。
-  * `proposal`：如果您要撰寫博士論文計畫提案書，請使用本參數。如 `\documentclass[proposal]{ntuthesis}`。另外別忘記將 `thesis.tex` 裡的 `\makecertification` 註解掉。
+  * `proposal`：如果您要撰寫博士論文計畫提案書，請使用本參數。如 `\documentclass[proposal]{ntuthesis}`。另外別忘記將 `thesis.tex` 裡審定書相關程式碼註解掉：
+```
+\ifdefined\withcertification
+  \includepdf[angle=0]{certification.pdf}
+\else
+  \makecertification
+\fi
+```
   * `singlespacing` 和 `onehalfspacing`：本論文格式預設使用 double space，若您想用 single space 或 one-half space，請加上 `singlespacing` 或 `onehalfspacing` 參數。
 
 ## PDF 保護
