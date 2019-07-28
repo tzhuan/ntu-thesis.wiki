@@ -26,12 +26,17 @@
 
 ## 確認
 
-首先請您編輯 `thesis.tex`，您應該會看到 
+首先請您編輯 `thesis.tex`，找到如下的字型設定：
+```tex
+% Set the default fonts
+\setmainfont{Times New Roman}
+\setCJKmainfont[AutoFakeBold=true,AutoFakeSlant=true]{標楷體}
+%\setCJKmainfont[BoldFont={粗楷體},ItalicFont={斜楷體}]{標楷體}
+```
+您可以將 `Times New Roman` 和 `標楷體` 換成您偏好的字型 (但能否通過學校的審核請自行斟酌)，`fc-list` 這個指令可以幫助您檢視系統上可用的字型。
+以專業排版來說，粗體和斜體是不同的字型檔，但一般人可能無法提供獨立的粗體或斜體字型，因此預設開啟 `AutoFakeBold` 和 `AutoFakeSlant`，這是一種模擬粗體和斜體的技術。若您有獨立的粗體或斜體字型檔，您也可以直接用 `BoldFont={...}` 和 `ItalicFont={...}` 來指定。
 
-    \setmainfont{Times New Roman}
-    \setCJKmainfont{標楷體}
-
-這兩行，請您將 `Tiems New Roman` 和 `標楷體` 換成您想使用的字型。您可以用 `fc-list` 這個指令來確認您想使用的字型是否有正確安裝在您的系統上。如果確認無誤，請可以試著編譯 `thesis.tex` 這個檔案。如果您是 UNIX 的使用者且您的系統有安裝 gnu make，您可以直接打 `make`； 若您使用 TeX 整合編輯器，請確定您使用 XeLaTeX 來編譯 `thesis.tex`。一切順利的話，應該可以產生 `thesis.pdf`。您可以看看您的論文大概會長什麼樣子。
+如果確認無誤，請試著編譯 `thesis.tex` 這個檔案。如果您是 UNIX 的使用者且您的系統有安裝 gnu make，您可以直接打 `make`； 若您使用 TeX 整合編輯器，請確定您使用 XeLaTeX 來編譯 `thesis.tex`。一切順利的話，應該可以產生 `thesis.pdf`。您可以看看您的論文大概會長什麼樣子。
 
 ## 使用 Makefile
 
@@ -58,33 +63,29 @@
 ## 撰寫您的論文
 
 在撰寫論文前，請您編輯 `ntuvars.tex`，將裡面的資訊改成您的正確資訊。這裡的指令有兩種，一種是只有一個參數的指令，請您直接設定正確的值，例如
-
-    \day{25}
-
+```tex
+\day{25}
+```
 而另一種指令有兩個參數，請您依序填入 *英文值* 和 *中文值* ，如
-
-    \author{English Name}{中文姓名}
-
+```tex
+\author{English Name}{中文姓名}
+```
 待 `ntuvars.tex` 編輯完畢，請您再試著編譯 `thesis.tex`。如果能順利產生 `thesis.pdf`，您已經可以開始撰寫您的論文了，祝您順利畢業！
 
 ## 樣版說明
 
 `ntuthesis.cls` 提供 `ntuthesis` 這個 `class`。`ntuthesis` 繼承自 `book`，所以所有 `book` 的參數 `ntuthesis` 都可以接受。例如您想帶入 `oneside`，則您可以修改 `thesis.tex` 的第一行：
-
-    \documentclass[oneside, ...]{ntuthesis}
-
+```tex
+\documentclass[oneside, ...]{ntuthesis}
+```
 `ntuthesis` 已經帶入 `a4paper` 和 `12pt` 這兩個參數了，您不需再額外指定。
 
 除了 `book` 支援的參數之外，`ntuthesis` 還額外支援以下參數：
 
   * `phd`：如果您要撰寫博士論文，請使用本參數。如 `\documentclass[phd]{ntuthesis}`。
   * `proposal`：如果您要撰寫博士論文計畫提案書，請使用本參數。如 `\documentclass[proposal]{ntuthesis}`。另外別忘記將 `thesis.tex` 裡審定書相關程式碼註解掉：
-```
-\ifdefined\withcertification
-  \includepdf[angle=0]{certification.pdf}
-\else
-  \makecertification
-\fi
+```tex
+%\makecertification
 ```
   * `singlespacing` 和 `onehalfspacing`：本論文格式預設使用 double space，若您想用 single space 或 one-half space，請加上 `singlespacing` 或 `onehalfspacing` 參數。
 
