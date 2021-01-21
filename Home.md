@@ -53,7 +53,7 @@
   * `make PASSWORD=test`: 為論文並加上密碼，成功的話會產生 thesis-with-pass.pdf (本功能需安裝 pdftk 才能使用)
   * `WATERMARK`、`DOI`、`PASSWORD`、`FIRSTPAGE`、`CERTIFICATION` 可組合使用，使用 `PASSWORD` 會產生 thesis.pdf (無密碼) 和 thesis-with-pass.pdf (有密碼) 兩個檔案。常見用法如下：
     - `make WATERMARK=1 DOI=1`: 產生有浮水印和 DOI 的 thesis.pdf，這個版本可以用來印出紙本論文
-    - `make WATERMARK=1 DOT=1 FIRSTPAGE=1`: 產生包含首頁有浮水印和 DOI 的 thesis.dpf，這個版本可以用來上傳電子論文到圖書館 (若有需要可再搭配 PASSWORD 以產生密碼保護的電子論文)
+    - `make WATERMARK=1 DOI=1 FIRSTPAGE=1`: 產生包含首頁有浮水印和 DOI 的 thesis.dpf，這個版本可以用來上傳電子論文到圖書館 (若有需要可再搭配 PASSWORD 以產生密碼保護的電子論文)
     - `make WATERMARK=1 DOI=1 PASSWORD=test`: 產生有浮水印和 DOI 的 thesis.pdf/thesis-with-pass.pdf
 
 請注意：
